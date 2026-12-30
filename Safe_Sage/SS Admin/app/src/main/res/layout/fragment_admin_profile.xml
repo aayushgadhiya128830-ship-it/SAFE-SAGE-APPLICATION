@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:clipToPadding="false" android:padding="20dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <include layout="@layout/view_header" />
+        <com.safesage.admin.ui.components.SkeuomorphicCard android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView android:id="@+id/tvEmail" style="@style/Text.Title" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <TextView android:id="@+id/tvRole" style="@style/Text.Body" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="4dp" />
+                <TextView android:id="@+id/tvUid" style="@style/Text.Body" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textIsSelectable="true" />
+            </LinearLayout>
+        </com.safesage.admin.ui.components.SkeuomorphicCard>
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swDark"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:textColor="@color/skeu_text_primary" android:text="@string/fragment_admin_profile_dark_theme" />
+        <com.safesage.admin.ui.components.SkeuomorphicButton android:id="@+id/btnLogout"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:text="@string/fragment_admin_profile_secure_log_out" />
+    </LinearLayout>
+</ScrollView>
