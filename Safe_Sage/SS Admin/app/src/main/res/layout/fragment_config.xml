@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:clipToPadding="false" android:padding="20dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <include layout="@layout/view_header" />
+        <com.safesage.admin.ui.components.StateView android:id="@+id/state"
+            android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <LinearLayout android:id="@+id/content" android:visibility="gone"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+
+            <com.safesage.admin.ui.components.SkeuomorphicCard android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical">
+                    <TextView style="@style/Text.Title" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="@string/fragment_config_feature_flags" />
+                    <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swMaint"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:textColor="@color/skeu_text_primary" android:text="@string/fragment_config_maintenance_mode_blocks_th" />
+                    <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swAi"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:textColor="@color/skeu_text_primary" android:text="@string/fragment_config_ai_deeper_check_enabled" />
+                    <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swCoach"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:textColor="@color/skeu_text_primary" android:text="@string/fragment_config_scam_coach_enabled" />
+                    <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swRadar"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:textColor="@color/skeu_text_primary" android:text="@string/fragment_config_community_radar_enabled" />
+                    <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swFamily"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:textColor="@color/skeu_text_primary" android:text="@string/fragment_config_family_guard_enabled" />
+                </LinearLayout>
+            </com.safesage.admin.ui.components.SkeuomorphicCard>
+
+            <EditText android:id="@+id/etMaintMsg" style="@style/Widget.SafeSage.Input"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:hint="@string/fragment_config_maintenance_message" android:inputType="textMultiLine"
+                android:maxLength="200" android:minLines="2" android:gravity="top|start" />
+
+            <com.safesage.admin.ui.components.SkeuomorphicCard android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical">
+                    <TextView style="@style/Text.Title" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="@string/fragment_config_risk_thresholds_score_from" />
+                    <EditText android:id="@+id/etMedium" style="@style/Widget.SafeSage.Input"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp" android:hint="@string/fragment_config_medium_starts_at_default_3"
+                        android:inputType="number" android:maxLength="3" />
+                    <EditText android:id="@+id/etHigh" style="@style/Widget.SafeSage.Input"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp" android:hint="@string/fragment_config_high_starts_at_default_60"
+                        android:inputType="number" android:maxLength="3" />
+                    <EditText android:id="@+id/etCritical" style="@style/Widget.SafeSage.Input"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp" android:hint="@string/fragment_config_critical_starts_at_default"
+                        android:inputType="number" android:maxLength="3" />
+                </LinearLayout>
+            </com.safesage.admin.ui.components.SkeuomorphicCard>
+
+            <TextView style="@style/Text.Title" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/fragment_config_ai_backend_urls_failover_o" />
+            <TextView style="@style/Text.Body" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:text="@string/fragment_config_one_https_url_per_line_at" />
+            <EditText android:id="@+id/etAiUrls" style="@style/Widget.SafeSage.Input"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:hint="@string/fragment_config_https_api_example_com"
+                android:inputType="textUri|textMultiLine" android:minLines="2" android:maxLength="700" />
+
+            <com.safesage.admin.ui.components.SkeuomorphicButton android:id="@+id/btnSave"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="20dp" android:layout_marginBottom="12dp" android:text="@string/fragment_config_save_configuration" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
