@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:id="@+id/eacTitleTv" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/skeu_white" android:textSize="19sp" android:textStyle="bold" />
+    <TextView android:id="@+id/eacSubtitleTv" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:textColor="@color/skeu_white" android:textSize="14sp" />
+</merge>
