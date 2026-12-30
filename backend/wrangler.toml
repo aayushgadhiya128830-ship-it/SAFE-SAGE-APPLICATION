@@ -1,0 +1,34 @@
+name = "safesage-proxy"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+MODEL = "claude-haiku-5-5"
+DAILY_LIMIT = "30"
+TIMEOUT_MS = "20000"
+AI_ENABLED = "1"            # "0" = kill switch for the LLM (threat-intel keeps working)
+# LLM_PROVIDERS = '[{"id":"claude","type":"anthropic","keyEnv":"ANTHROPIC_API_KEY","model":"claude-haiku-5-5"}]'   # see docs/API_RELIABILITY.md
+# INTEL_PROVIDERS = "gsb,urlhaus,virustotal"
+
+# Create each namespace with:  wrangler kv namespace create RATE   (then CACHE, STATS) and paste the ids.
+[[kv_namespaces]]
+binding = "RATE"
+id = "PASTE_RATE_KV_ID"
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "PASTE_CACHE_KV_ID"
+
+[[kv_namespaces]]
+binding = "STATS"
+id = "PASTE_STATS_KV_ID"
+
+# Secrets (never commit them, never put them in the app):
+#   wrangler secret put ANTHROPIC_API_KEY        (primary)
+#   wrangler secret put ANTHROPIC_API_KEY_2      (secondary / failover, optional)
+#   wrangler secret put FIREBASE_WEB_API_KEY
+#   wrangler secret put ADMIN_TOKEN              (protects GET /status)
+# Optional threat-intelligence sources (each is skipped and reported as "not_configured" if absent):
+#   wrangler secret put GSB_API_KEY              (Google Safe Browsing)
+#   wrangler secret put URLHAUS_AUTH_KEY         (abuse.ch URLhaus)
+#   wrangler secret put VT_API_KEY               (VirusTotal)
