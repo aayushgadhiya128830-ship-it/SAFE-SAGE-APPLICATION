@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_dash" android:icon="@drawable/ic_nav_home" android:title="@string/bottom_nav_dashboard" />
+    <item android:id="@+id/nav_patterns" android:icon="@drawable/ic_nav_shield" android:title="@string/bottom_nav_threats" />
+    <item android:id="@+id/nav_reports" android:icon="@drawable/ic_nav_flag" android:title="@string/bottom_nav_reports" />
+    <item android:id="@+id/nav_users" android:icon="@drawable/ic_nav_people" android:title="@string/fragment_dashboard_users" />
+    <item android:id="@+id/nav_more" android:icon="@drawable/ic_nav_more" android:title="@string/bottom_nav_more" />
+</menu>
