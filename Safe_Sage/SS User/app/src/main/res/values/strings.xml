@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">SS User</string>
+    <string name="tagline">Detect scams. Protect family. Act before loss.</string>
+    <!-- Optional AI proxy (Cloudflare Worker URL, https). Empty = free rules-only mode. -->
+    <!-- Default backend (https URL of your proxy, or empty to run without AI). -->
+    <string name="ai_proxy_url"></string>
+    <!-- Hosts the app may send the user's ID token and scanned text to: exact hosts or *.zone entries, comma separated.
+         Leave empty to allow only the host of ai_proxy_url. Best practice: own a domain, allow "*.yourdomain.in",
+         and move the backend between cloud providers by changing DNS only. -->
+    <string name="ai_proxy_allowed_hosts"></string>
+
+    <string name="sc_scan_qr_short">Scan QR</string>
+    <string name="sc_scan_qr_long">Scan a QR before paying</string>
+    <string name="sc_panic_short">Panic</string>
+    <string name="sc_panic_long">Emergency scam shield</string>
+    <string name="sc_coach_short">Scam Coach</string>
+    <string name="sc_coach_long">Ask the Scam Coach</string>
+    <string name="consent_online_title">Allow online second opinion?</string>
+    <string name="consent_online_body">When you switch this on for a scan, SafeSage sends ONLY the text or link you scanned (never your name, e-mail or phone number) to SafeSage\'s server. The server passes it to an AI service (currently Anthropic) and, for links, to threat databases such as Google Safe Browsing, URLhaus and VirusTotal when they are set up. Each provider handles it under its own privacy terms. The AI\'s answer, which can quote parts of your text, is kept for up to 6 hours so repeated scans are quick. Results are advice, not proof. Do not scan anything you are not comfortable sharing. You can switch this off any time in Profile.</string>
+    <string name="consent_online_allow">I agree</string>
+    <string name="profile_online_second_opinion">Allow online second opinion (AI and threat databases)</string>
+</resources>
