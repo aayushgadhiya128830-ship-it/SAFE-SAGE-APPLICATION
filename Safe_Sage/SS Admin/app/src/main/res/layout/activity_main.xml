@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/skeu_background">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical">
+        <TextView android:id="@+id/tvOffline" android:visibility="gone"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@color/skeu_amber" android:gravity="center" android:padding="8dp"
+            android:text="@string/activity_main_you_are_offline_data_may_b"
+            android:textColor="@color/skeu_navy" android:textSize="13sp" android:textStyle="bold" />
+        <FrameLayout android:id="@+id/container" android:layout_width="match_parent"
+            android:layout_height="0dp" android:layout_weight="1" />
+        <com.safesage.admin.ui.components.StateView android:id="@+id/startState"
+            android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <com.google.android.material.bottomnavigation.BottomNavigationView android:id="@+id/bottomNav"
+            style="@style/Widget.SafeSage.BottomNav" android:visibility="gone"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:menu="@menu/bottom_nav" />
+    </LinearLayout>
+
+    <ScrollView android:id="@+id/deniedPanel" android:visibility="gone"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="@color/skeu_background" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center" android:orientation="vertical" android:padding="24dp">
+            <com.safesage.admin.ui.components.EmergencyActionCard
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:eacTitle="Admin access required"
+                app:eacSubtitle="This account is not on the staff list yet. Ask the project owner to add the user ID below in Firebase Console: Firestore &gt; collection admins &gt; document ID = this ID &gt; field role = admin (or moderator)." />
+            <com.safesage.admin.ui.components.SkeuomorphicCard android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp">
+                <TextView android:id="@+id/tvUid" style="@style/Text.Title" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:textIsSelectable="true" />
+            </com.safesage.admin.ui.components.SkeuomorphicCard>
+            <TextView android:id="@+id/tvDeniedInfo" style="@style/Text.Body" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="12dp" />
+            <com.safesage.admin.ui.components.SkeuomorphicButton android:id="@+id/btnCopy"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:text="@string/activity_main_copy_user_id" />
+            <com.safesage.admin.ui.components.SkeuomorphicButton android:id="@+id/btnRetry"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:text="@string/activity_main_i_added_it_check_again" />
+            <com.safesage.admin.ui.components.SkeuomorphicButton android:id="@+id/btnLogoutDenied"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:text="@string/activity_main_log_out" />
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>
