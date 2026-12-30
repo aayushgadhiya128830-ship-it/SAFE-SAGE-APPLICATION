@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="SkeuomorphicButton">
+        <attr name="skeuDanger" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="EmergencyActionCard">
+        <attr name="eacTitle" format="string" />
+        <attr name="eacSubtitle" format="string" />
+    </declare-styleable>
+</resources>
