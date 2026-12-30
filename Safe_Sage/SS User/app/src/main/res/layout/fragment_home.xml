@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:clipToPadding="false" android:padding="20dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView android:id="@+id/tvGreeting" style="@style/Text.Headline"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView style="@style/Text.Body" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="@string/tagline" />
+
+        <com.safesage.user.ui.components.SkeuomorphicCard android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_horizontal" android:orientation="vertical">
+                <TextView style="@style/Text.Title" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="@string/fragment_home_digital_safety_score" />
+                <com.safesage.user.ui.components.RiskScoreView android:id="@+id/gauge"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" />
+                <TextView android:id="@+id/tvBadge" style="@style/Text.Title" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:textColor="@color/skeu_teal" />
+                <TextView android:id="@+id/tvStreak" style="@style/Text.Body" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_marginTop="2dp" />
+            </LinearLayout>
+        </com.safesage.user.ui.components.SkeuomorphicCard>
+
+        <com.safesage.user.ui.components.SkeuomorphicCard android:id="@+id/cardStats"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:clickable="true" android:focusable="true">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView style="@style/Text.Title" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="@string/fragment_home_your_protection" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" android:orientation="horizontal" android:weightSum="3">
+                    <TextView android:id="@+id/tvStatTotal" android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:gravity="center" android:text="@string/fragment_home_0"
+                        android:textColor="@color/skeu_teal" android:textSize="26sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/tvStatRisky" android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:gravity="center" android:text="@string/fragment_home_0"
+                        android:textColor="@color/skeu_red" android:textSize="26sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/tvStatSaved" android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:gravity="center" android:text="@string/fragment_home_0"
+                        android:textColor="@color/skeu_amber" android:textSize="26sp" android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:weightSum="3">
+                    <TextView style="@style/Text.Body" android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:gravity="center" android:text="@string/fragment_fraud_report_checked" />
+                    <TextView style="@style/Text.Body" android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:gravity="center" android:text="@string/fragment_fraud_report_risky" />
+                    <TextView style="@style/Text.Body" android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:gravity="center" android:text="@string/fragment_home_saved" />
+                </LinearLayout>
+                <TextView android:id="@+id/tvLastScan" style="@style/Text.Body" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="10dp"
+                    android:text="@string/fragment_home_no_scans_yet_try_check_mes" />
+            </LinearLayout>
+        </com.safesage.user.ui.components.SkeuomorphicCard>
+
+        <com.safesage.user.ui.components.SkeuomorphicCard android:id="@+id/cardAlert"
+            android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:clickable="true" android:focusable="true">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView android:id="@+id/tvAlertTitle" style="@style/Text.Title"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/skeu_amber" />
+                <TextView android:id="@+id/tvAlertBody" style="@style/Text.Body"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" android:maxLines="4" android:ellipsize="end" />
+            </LinearLayout>
+        </com.safesage.user.ui.components.SkeuomorphicCard>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:orientation="horizontal" android:weightSum="2">
+            <com.safesage.user.ui.components.SkeuomorphicCard android:id="@+id/cardText"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginEnd="8dp" android:clickable="true" android:focusable="true">
+                <TextView style="@style/Text.Title" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:gravity="center" android:text="@string/fragment_home_check_message" />
+            </com.safesage.user.ui.components.SkeuomorphicCard>
+            <com.safesage.user.ui.components.SkeuomorphicCard android:id="@+id/cardUrl"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginStart="8dp" android:clickable="true" android:focusable="true">
+                <TextView style="@style/Text.Title" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:gravity="center" android:text="@string/fragment_home_check_link" />
+            </com.safesage.user.ui.components.SkeuomorphicCard>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:orientation="horizontal" android:weightSum="2">
+            <com.safesage.user.ui.components.SkeuomorphicCard android:id="@+id/cardQr"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginEnd="8dp" android:clickable="true" android:focusable="true">
+                <TextView style="@style/Text.Title" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:gravity="center" android:text="@string/fragment_home_scan_qr" />
+            </com.safesage.user.ui.components.SkeuomorphicCard>
+            <com.safesage.user.ui.components.SkeuomorphicCard android:id="@+id/cardShot"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginStart="8dp" android:clickable="true" android:focusable="true">
+                <TextView style="@style/Text.Title" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:gravity="center" android:text="@string/fragment_home_screenshot" />
+            </com.safesage.user.ui.components.SkeuomorphicCard>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:orientation="horizontal" android:weightSum="2">
+            <com.safesage.user.ui.components.SkeuomorphicCard android:id="@+id/cardId"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginEnd="8dp" android:clickable="true" android:focusable="true">
+                <TextView style="@style/Text.Title" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:gravity="center" android:text="@string/fragment_home_phone_upi" />
+            </com.safesage.user.ui.components.SkeuomorphicCard>
+            <com.safesage.user.ui.components.SkeuomorphicCard android:id="@+id/cardLibrary"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginStart="8dp" android:clickable="true" android:focusable="true">
+                <TextView style="@style/Text.Title" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:gravity="center" android:text="@string/fragment_home_scam_library" />
+            </com.safesage.user.ui.components.SkeuomorphicCard>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:orientation="horizontal" android:weightSum="2">
+            <com.safesage.user.ui.components.SkeuomorphicCard android:id="@+id/cardCoach"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginEnd="8dp" android:clickable="true" android:focusable="true">
+                <TextView style="@style/Text.Title" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:gravity="center" android:text="@string/fragment_home_scam_coach" />
+            </com.safesage.user.ui.components.SkeuomorphicCard>
+            <com.safesage.user.ui.components.SkeuomorphicCard android:id="@+id/cardAcademy"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginStart="8dp" android:clickable="true" android:focusable="true">
+                <TextView style="@style/Text.Title" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:gravity="center" android:text="@string/fragment_home_academy" />
+            </com.safesage.user.ui.components.SkeuomorphicCard>
+        </LinearLayout>
+
+        <com.safesage.user.ui.components.EmergencyActionCard android:id="@+id/cardEmergency"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:clickable="true" android:focusable="true"
+            app:eacTitle="Under pressure right now?"
+            app:eacSubtitle="Tap for the Digital Arrest Emergency Shield" />
+
+        <com.safesage.user.ui.components.SkeuomorphicCard android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView style="@style/Text.Title" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="@string/fragment_home_safety_tip_of_the_day" />
+                <TextView android:id="@+id/tvTip" style="@style/Text.Body" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="4dp" />
+            </LinearLayout>
+        </com.safesage.user.ui.components.SkeuomorphicCard>
+    </LinearLayout>
+</ScrollView>
