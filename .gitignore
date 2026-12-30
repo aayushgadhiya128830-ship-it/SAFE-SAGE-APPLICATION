@@ -40,3 +40,6 @@ build/
 *.iml
 node_modules/
 "google-services (1).json"
+android.txt
+"google-services (1).json"
+google-services.json
