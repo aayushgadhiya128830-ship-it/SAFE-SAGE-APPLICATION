@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="20dp">
+    <include layout="@layout/view_header" />
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:scrollbars="none">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:paddingBottom="8dp">
+            <TextView android:id="@+id/qp1" style="@style/Widget.SafeSage.Chip" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:text="@string/fragment_coach_asked_for_otp" />
+            <TextView android:id="@+id/qp2" style="@style/Widget.SafeSage.Chip" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:text="@string/fragment_coach_cbi_police_call" />
+            <TextView android:id="@+id/qp3" style="@style/Widget.SafeSage.Chip" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:text="@string/fragment_coach_upi_request" />
+            <TextView android:id="@+id/qp4" style="@style/Widget.SafeSage.Chip" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:text="@string/fragment_coach_lost_money" />
+            <TextView android:id="@+id/qp5" style="@style/Widget.SafeSage.Chip" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:text="@string/fragment_coach_job_offer_fee" />
+        </LinearLayout>
+    </HorizontalScrollView>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:clipToPadding="false" />
+    <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swAi"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/skeu_text_secondary" android:text="@string/fragment_coach_use_ai_for_replies" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <EditText android:id="@+id/etMsg" style="@style/Widget.SafeSage.Input"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:hint="@string/fragment_coach_describe_what_is_happening" android:inputType="textMultiLine"
+            android:maxLength="600" android:maxLines="4" />
+        <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/btnSend"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="10dp" android:minWidth="0dp" android:text="@string/fragment_coach_send" />
+    </LinearLayout>
+</LinearLayout>
