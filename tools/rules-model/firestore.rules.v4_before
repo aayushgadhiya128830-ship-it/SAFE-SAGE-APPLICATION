@@ -1,0 +1,162 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function staffPath() { return /databases/$(database)/documents/admins/$(request.auth.uid); }
+    function isStaff() { return signedIn() && exists(staffPath()); }
+    function isAdmin() { return isStaff() && get(staffPath()).data.get('role', 'admin') == 'admin'; }
+    function myEmail() { return request.auth.token.email.lower(); }
+
+    // Staff list is managed ONLY in the Firebase console.
+    match /admins/{id} {
+      allow get: if isOwner(id) || isAdmin();
+      allow list: if isAdmin();
+      allow write: if false;
+    }
+
+    match /users/{uid} {
+      allow get: if isOwner(uid) || isStaff();
+      allow list: if isAdmin();
+      allow create: if isOwner(uid)
+        && !('suspended' in request.resource.data) && !('role' in request.resource.data);
+      allow update: if (isOwner(uid)
+          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['suspended', 'role']))
+        || isAdmin();
+      allow delete: if isOwner(uid);
+    }
+
+    // Private scan history (short previews only).
+    match /scanResults/{id} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.score is int
+        && request.resource.data.score >= 0 && request.resource.data.score <= 100
+        && request.resource.data.preview is string
+        && request.resource.data.preview.size() <= 100;
+      allow read, delete: if signedIn() && resource.data.uid == request.auth.uid;
+      // bookmark / un-bookmark only
+      allow update: if signedIn() && resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['saved']);
+    }
+
+    // Anonymous analytics events: no uid, no content.
+    match /scanStats/{id} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['type', 'category', 'level', 'source', 'score', 'day', 'createdAt', 'verdict', 'status', 'kind'])
+        && request.resource.data.score is int;
+      allow read: if isAdmin();
+    }
+    match /aiEvents/{id} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['ok', 'error', 'createdAt']);
+      allow read: if isAdmin();
+    }
+
+    match /scamPatterns/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /communityReports/{id} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'type', 'value', 'note', 'status', 'createdAt'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.type in ['url', 'phone', 'upi', 'qr', 'text']
+        && request.resource.data.value is string
+        && request.resource.data.value.size() <= 300;
+      allow read: if isStaff()
+        || (signedIn() && resource.data.status == 'verified')
+        || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update, delete: if isStaff();
+    }
+
+    match /complaints/{id} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'subject', 'message', 'status', 'createdAt'])
+        && request.resource.data.status == 'open';
+      allow read: if isStaff() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update: if isStaff();
+      allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    // Private incident log (owner only)
+    match /incidents/{id} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'category', 'amount', 'contact', 'details', 'status', 'createdAt'])
+        && request.resource.data.status == 'open'
+        && request.resource.data.details.size() <= 500;
+      allow read, delete: if signedIn() && resource.data.uid == request.auth.uid;
+      allow update: if signedIn() && resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+    }
+
+    match /quizResults/{id} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow read, delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    match /userStatistics/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // Family Guard Circle
+    match /familyLinks/{id} {
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.guardianEmail is string
+        && request.resource.data.keys().hasOnly(['ownerUid', 'ownerEmail', 'guardianEmail', 'guardianUid', 'status', 'createdAt']);
+      allow read: if signedIn()
+        && (resource.data.ownerUid == request.auth.uid || resource.data.guardianEmail == myEmail());
+      allow update: if signedIn()
+        && resource.data.guardianEmail == myEmail()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'guardianUid'])
+        && request.resource.data.status == 'accepted'
+        && request.resource.data.guardianUid == request.auth.uid;
+      allow delete: if signedIn()
+        && (resource.data.ownerUid == request.auth.uid || resource.data.guardianEmail == myEmail());
+    }
+
+    match /emergencyAlerts/{id} {
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.guardianUids is list
+        && request.resource.data.guardianUids.size() <= 10;
+      allow read: if signedIn()
+        && (resource.data.ownerUid == request.auth.uid || request.auth.uid in resource.data.guardianUids);
+      allow update: if signedIn()
+        && request.auth.uid in resource.data.guardianUids
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ackBy']);
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /notifications/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // Backend URLs are published by admins but only https URLs, at most 3, may be stored (the app re-checks them against its own allow-list).
+    function okUrlAt(l, i) {
+      return l.size() <= i || (l[i] is string && l[i].size() <= 200 && l[i].matches('^https://[a-zA-Z0-9.-]+(/[^ ]*)?$'));
+    }
+    function validConfig(d) {
+      return !('aiProxyUrls' in d) || (d.aiProxyUrls is list && d.aiProxyUrls.size() <= 3
+        && okUrlAt(d.aiProxyUrls, 0) && okUrlAt(d.aiProxyUrls, 1) && okUrlAt(d.aiProxyUrls, 2));
+    }
+
+    match /appConfiguration/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin() && validConfig(request.resource.data);
+    }
+
+    match /adminAuditLogs/{id} {
+      allow read: if isAdmin();
+      allow create: if isStaff() && request.resource.data.uid == request.auth.uid;
+    }
+  }
+}
