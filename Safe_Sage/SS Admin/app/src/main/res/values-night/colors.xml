@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="skeu_background">#162133</color>
+    <color name="skeu_face_top">#223048</color>
+    <color name="skeu_face_bottom">#1A263A</color>
+    <color name="skeu_highlight">#2E4160</color>
+    <color name="skeu_shadow">#0A1220</color>
+    <color name="skeu_text_primary">#F1F5F9</color>
+    <color name="skeu_text_secondary">#A8B4C6</color>
+</resources>
