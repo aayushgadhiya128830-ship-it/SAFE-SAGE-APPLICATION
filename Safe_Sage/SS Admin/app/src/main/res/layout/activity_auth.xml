@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:background="@color/skeu_background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_horizontal" android:orientation="vertical" android:padding="24dp">
+
+        <ImageView android:layout_width="88dp" android:layout_height="88dp" android:layout_marginTop="16dp"
+            android:contentDescription="@string/activity_auth_logo" android:src="@drawable/ic_shield" />
+        <TextView style="@style/Text.Headline" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="@string/activity_auth_safesage_admin" />
+        <TextView style="@style/Text.Body" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center"
+            android:text="@string/activity_auth_threat_intelligence_consol" />
+
+        <com.safesage.admin.ui.components.SkeuomorphicCard android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="24dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:weightSum="2">
+                    <TextView android:id="@+id/chipLogin" style="@style/Widget.SafeSage.Chip"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginEnd="6dp" android:text="@string/activity_auth_log_in" />
+                    <TextView android:id="@+id/chipRegister" style="@style/Widget.SafeSage.Chip"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginStart="6dp" android:text="@string/activity_auth_register" />
+                </LinearLayout>
+
+                <EditText android:id="@+id/etName" style="@style/Widget.SafeSage.Input"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:hint="@string/activity_auth_full_name" android:inputType="textPersonName"
+                    android:maxLength="60" android:visibility="gone" />
+                <EditText android:id="@+id/etEmail" style="@style/Widget.SafeSage.Input"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:hint="@string/activity_auth_email" android:inputType="textEmailAddress"
+                    android:maxLength="100" />
+                <EditText android:id="@+id/etPassword" style="@style/Widget.SafeSage.Input"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:hint="@string/activity_auth_password_min_6_characters"
+                    android:inputType="textPassword" android:maxLength="64" />
+                <EditText android:id="@+id/etConfirm" style="@style/Widget.SafeSage.Input"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:hint="@string/activity_auth_confirm_password"
+                    android:inputType="textPassword" android:maxLength="64" android:visibility="gone" />
+
+                <CheckBox android:id="@+id/cbShow" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" android:textColor="@color/skeu_text_secondary"
+                    android:text="@string/activity_auth_show_password" />
+
+                <com.safesage.admin.ui.components.SkeuomorphicButton android:id="@+id/btnSubmit"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp" android:text="@string/activity_auth_log_in" />
+                <ProgressBar android:id="@+id/progress" android:layout_width="32dp" android:layout_height="32dp"
+                    android:layout_gravity="center_horizontal" android:layout_marginTop="12dp"
+                    android:visibility="gone" />
+                <TextView android:id="@+id/tvForgot" style="@style/Text.Body"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:gravity="center" android:padding="8dp"
+                    android:clickable="true" android:focusable="true" android:text="@string/activity_auth_forgot_password"
+                    android:textColor="@color/skeu_teal" android:textStyle="bold" />
+            </LinearLayout>
+        </com.safesage.admin.ui.components.SkeuomorphicCard>
+    </LinearLayout>
+</ScrollView>
