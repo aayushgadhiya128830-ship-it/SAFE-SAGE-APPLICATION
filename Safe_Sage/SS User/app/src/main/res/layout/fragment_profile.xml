@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:clipToPadding="false" android:padding="20dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <include layout="@layout/view_header" />
+        <TextView android:id="@+id/tvName" style="@style/Text.Title" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+        <TextView android:id="@+id/tvEmail" style="@style/Text.Body" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="2dp" />
+        <TextView android:id="@+id/tvVerified" style="@style/Text.Body" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="4dp" android:paddingTop="4dp"
+            android:paddingBottom="4dp" android:clickable="true" android:focusable="true" />
+
+        <com.safesage.user.ui.components.SkeuomorphicCard android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swHistory"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/skeu_text_primary" android:text="@string/fragment_profile_save_scan_history" />
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swOnline"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/skeu_text_primary" android:text="@string/profile_online_second_opinion" />
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swStats"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/skeu_text_primary" android:text="@string/fragment_profile_share_anonymous_statistics" />
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swPin"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/skeu_text_primary" android:text="@string/fragment_profile_app_pin_lock" />
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swShots"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/skeu_text_primary" android:text="@string/fragment_profile_block_screenshots_and_rece" />
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swElder"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/skeu_text_primary" android:text="@string/fragment_profile_elder_mode_larger_text" />
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swDark"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/skeu_text_primary" android:text="@string/fragment_profile_dark_theme" />
+            </LinearLayout>
+        </com.safesage.user.ui.components.SkeuomorphicCard>
+
+        <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/btnEditName"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:text="@string/fragment_profile_edit_my_name" />
+        <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/btnChangePw"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/fragment_profile_change_password_email_link" />
+        <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/btnExport"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/fragment_profile_export_my_data" />
+        <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/btnComplaint"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/fragment_profile_report_abuse_send_complain" />
+        <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/btnClear"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/fragment_profile_delete_my_scan_history" />
+        <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/btnLogout"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/fragment_profile_log_out" />
+        <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/btnDelete" app:skeuDanger="true"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:layout_marginBottom="12dp" android:text="@string/fragment_profile_delete_my_account" />
+    </LinearLayout>
+</ScrollView>

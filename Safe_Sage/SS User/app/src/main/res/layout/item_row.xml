@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.safesage.user.ui.components.SkeuomorphicCard xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp" android:clickable="true" android:focusable="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/rowTitle" style="@style/Text.Title" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:maxLines="3" android:ellipsize="end" />
+            <TextView android:id="@+id/rowSub" style="@style/Text.Body" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="2dp" />
+        </LinearLayout>
+        <TextView android:id="@+id/rowTag" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="8dp" android:paddingStart="12dp" android:paddingEnd="12dp"
+            android:paddingTop="5dp" android:paddingBottom="5dp" android:textSize="12sp"
+            android:textStyle="bold" android:visibility="gone" />
+    </LinearLayout>
+</com.safesage.user.ui.components.SkeuomorphicCard>

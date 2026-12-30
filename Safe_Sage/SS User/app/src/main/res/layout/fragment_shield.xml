@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:clipToPadding="false" android:padding="20dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <include layout="@layout/view_header" />
+
+        <com.safesage.user.ui.components.EmergencyActionCard
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:eacTitle="Digital Arrest Emergency Shield"
+            app:eacSubtitle="Real police, CBI, customs or courts never demand money or keep you on a video call. This is a known scam pattern." />
+
+        <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/btnPanic" app:skeuDanger="true"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:minHeight="72dp" android:text="@string/fragment_shield_panic_i_m_being_pressured" />
+
+        <com.safesage.user.ui.components.SkeuomorphicCard android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView style="@style/Text.Title" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="@string/fragment_shield_do_this_now" />
+                <CheckBox android:id="@+id/ck1" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/skeu_text_primary" android:text="@string/fragment_shield_i_will_not_transfer_any_mo" />
+                <CheckBox android:id="@+id/ck2" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/skeu_text_primary" android:text="@string/fragment_shield_i_will_not_share_otp_pin_o" />
+                <CheckBox android:id="@+id/ck3" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/skeu_text_primary" android:text="@string/fragment_shield_i_will_not_share_my_screen" />
+                <CheckBox android:id="@+id/ck4" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/skeu_text_primary" android:text="@string/fragment_shield_i_have_disconnected_the_ca" />
+                <CheckBox android:id="@+id/ck5" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/skeu_text_primary" android:text="@string/fragment_shield_i_have_told_a_family_membe" />
+            </LinearLayout>
+        </com.safesage.user.ui.components.SkeuomorphicCard>
+
+        <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/btnSos"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:text="@string/fragment_shield_alert_my_family_guardians" />
+        <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/btnTrusted"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/fragment_shield_call_a_trusted_contact" />
+        <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/btnIncident"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/fragment_shield_log_this_incident" />
+        <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/btnCall"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/fragment_shield_call_cyber_helpline_1930" />
+        <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/btnReportWeb"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/fragment_shield_report_at_cybercrime_gov_i" />
+        <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/btnShare"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:layout_marginBottom="12dp"
+            android:text="@string/fragment_shield_share_incident_summary" />
+    </LinearLayout>
+</ScrollView>

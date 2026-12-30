@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="skeu_navy">#0F1B2D</color>
+    <color name="skeu_slate">#334155</color>
+    <color name="skeu_teal">#14B8A6</color>
+    <color name="skeu_amber">#F59E0B</color>
+    <color name="skeu_red">#EF4444</color>
+    <color name="skeu_red_dark">#B91C1C</color>
+    <color name="skeu_green">#22C55E</color>
+    <color name="skeu_white">#FFFFFF</color>
+    <color name="skeu_background">#E6EBF2</color>
+    <color name="skeu_face_top">#F1F4F9</color>
+    <color name="skeu_face_bottom">#DDE3EC</color>
+    <color name="skeu_highlight">#FFFFFF</color>
+    <color name="skeu_shadow">#B4BECE</color>
+    <color name="skeu_text_primary">#0F1B2D</color>
+    <color name="skeu_text_secondary">#475569</color>
+</resources>

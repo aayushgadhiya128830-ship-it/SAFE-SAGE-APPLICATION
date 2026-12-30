@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:clipToPadding="false" android:padding="20dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <include layout="@layout/view_header" />
+
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:scrollbars="none">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:paddingTop="4dp" android:paddingBottom="4dp">
+                <TextView android:id="@+id/chipText" style="@style/Widget.SafeSage.Chip"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp" android:text="@string/fragment_scan_message" />
+                <TextView android:id="@+id/chipUrl" style="@style/Widget.SafeSage.Chip"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp" android:text="@string/fragment_scan_link" />
+                <TextView android:id="@+id/chipQr" style="@style/Widget.SafeSage.Chip"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp" android:text="@string/fragment_scan_qr" />
+                <TextView android:id="@+id/chipShot" style="@style/Widget.SafeSage.Chip"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp" android:text="@string/fragment_home_screenshot" />
+                <TextView android:id="@+id/chipOffer" style="@style/Widget.SafeSage.Chip"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp" android:text="@string/fragment_scan_job_invest" />
+                <TextView android:id="@+id/chipId" style="@style/Widget.SafeSage.Chip"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp" android:text="@string/fragment_home_phone_upi" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <EditText android:id="@+id/etInput" style="@style/Widget.SafeSage.Input"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:gravity="top|start" android:minLines="5"
+            android:maxLength="2000" android:inputType="textMultiLine" />
+
+        <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/btnPaste"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:minHeight="44dp" android:text="@string/fragment_scan_paste_from_clipboard" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swAi"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:textColor="@color/skeu_text_secondary"
+            android:text="@string/fragment_scan_also_send_this_to_ai_for_a" />
+
+        <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/btnAnalyze"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/fragment_scan_analyze" />
+
+        <TextView android:id="@+id/tvStatus" style="@style/Text.Body" android:visibility="gone"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+
+        <com.safesage.user.ui.components.SkeuomorphicCard android:id="@+id/resultCard"
+            android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:layout_marginBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_horizontal" android:orientation="vertical">
+                <com.safesage.user.ui.components.RiskScoreView android:id="@+id/gauge"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <com.safesage.user.ui.components.ThreatBadge android:id="@+id/badge"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" />
+                <TextView android:id="@+id/tvVerdict" style="@style/Text.Body"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:gravity="center" />
+                <TextView android:id="@+id/tvCategory" style="@style/Text.Title"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" />
+                <TextView android:id="@+id/tvPersona" style="@style/Text.Body"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" android:gravity="center" />
+                <TextView style="@style/Text.Title" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/fragment_scan_warning_signs" />
+                <TextView android:id="@+id/tvWarnings" style="@style/Text.Body"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" />
+                <TextView style="@style/Text.Title" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/fragment_scan_what_to_do" />
+                <TextView android:id="@+id/tvActions" style="@style/Text.Body"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" />
+                <TextView android:id="@+id/tvExplain" style="@style/Text.Body"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" />
+                <TextView style="@style/Text.Title" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/fragment_scan_what_was_checked" />
+                <TextView android:id="@+id/tvChecks" style="@style/Text.Body"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" />
+                <TextView android:id="@+id/tvMeta" style="@style/Text.Body"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:textSize="11sp" />
+                <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/btnDeep"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:text="@string/fragment_scan_deep_check_connects_to_the" />
+                <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/btnShareResult"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:text="@string/fragment_scan_share_this_result" />
+                <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/btnReport"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:text="@string/fragment_scan_report_to_moderators" />
+            </LinearLayout>
+        </com.safesage.user.ui.components.SkeuomorphicCard>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="skeu_padding">18dp</dimen>
+    <dimen name="skeu_min_touch">56dp</dimen>
+</resources>

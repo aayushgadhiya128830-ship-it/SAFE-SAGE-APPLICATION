@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="scan_qr"
+        android:enabled="true"
+        android:shortcutShortLabel="@string/sc_scan_qr_short"
+        android:shortcutLongLabel="@string/sc_scan_qr_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.safesage.user"
+            android:targetClass="com.safesage.user.activities.MainActivity">
+            <extra android:name="shortcut" android:value="scan_qr" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="panic"
+        android:enabled="true"
+        android:shortcutShortLabel="@string/sc_panic_short"
+        android:shortcutLongLabel="@string/sc_panic_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.safesage.user"
+            android:targetClass="com.safesage.user.activities.MainActivity">
+            <extra android:name="shortcut" android:value="panic" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="coach"
+        android:enabled="true"
+        android:shortcutShortLabel="@string/sc_coach_short"
+        android:shortcutLongLabel="@string/sc_coach_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.safesage.user"
+            android:targetClass="com.safesage.user.activities.MainActivity">
+            <extra android:name="shortcut" android:value="coach" />
+        </intent>
+    </shortcut>
+</shortcuts>

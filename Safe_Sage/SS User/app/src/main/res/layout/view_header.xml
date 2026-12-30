@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:gravity="center_vertical" android:orientation="horizontal"
+    android:paddingBottom="12dp">
+    <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/hdrBack"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp" android:minWidth="0dp" android:minHeight="44dp"
+        android:text="@string/view_header_txt" />
+    <TextView android:id="@+id/hdrTitle" style="@style/Text.Headline"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:maxLines="1" android:ellipsize="end" />
+    <com.safesage.user.ui.components.SkeuomorphicButton android:id="@+id/hdrAction"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginStart="10dp" android:minWidth="0dp" android:minHeight="44dp"
+        android:visibility="gone" />
+</LinearLayout>
